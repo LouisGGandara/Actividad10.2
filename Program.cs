@@ -1,7 +1,10 @@
-﻿// Cree un diccionario de productos y muestre todos los códigos y nombres almacenados.
-Dictionary<int, string> products  = new Dictionary<int, string> { {1, "Computadora" }, {2, "Cargador" }, {3, "Mouse" } };
+﻿//  Cree un diccionario de notas y calcule el promedio general recorriéndolo con foreach.
+double average = 0;
+Dictionary<string, double> grades = new Dictionary<string, double> { {"Chris", 89.4 }, {"Gabriel", 92.7 }, {"Tom", 99 } };
 
-foreach (var item in products)
+foreach (var grade in grades)
 {
-    Console.WriteLine($"{item.Key}: {item.Value}");
+    average += grade.Value;
 }
+average /= grades.Count;
+Console.WriteLine(average);
