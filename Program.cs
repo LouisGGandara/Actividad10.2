@@ -1,12 +1,7 @@
-﻿// Cree un diccionario de ciudades y muestre solo las claves en una línea y luego solo los valores.
-Dictionary<int, string> cities =  new Dictionary<int, string> { {1, "London" }, {2, "New York" }, {3, "Dubai" } };
+﻿// Cree un diccionario de empleados y muestre un mensaje con el siguiente formato: ID: ___ Nombre: ___
+Dictionary<int, string> employees =  new Dictionary<int, string> { {1, "Mike Johnson" }, {2, "Carlos Gutierrez" }, {3, "Abdul Jahari" } };
 
-foreach (var item in cities)
+foreach (var item in employees)
 {
-    Console.Write($"{item.Key} ");
-}
-Console.WriteLine("\n");
-foreach (var item in cities)
-{
-    Console.Write($"{item.Value} ");
+    Console.WriteLine($"ID: {item.Key} Nombre: {item.Value}");
 }
