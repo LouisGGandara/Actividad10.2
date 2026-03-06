@@ -1,43 +1,59 @@
-﻿// Desarrolle un programa con menú que permita agregar y mostrar estudiantes usando un Dictionary.
+﻿// Cree un sistema básico de inventario con menú que permita agregar, eliminar y mostrar productos.
 
-Dictionary<int, string> students = new Dictionary<int, string>();
+Dictionary<int, string> products = new Dictionary<int, string>();
 int option;
+int code;
+string name;
 
 do
 {
     Console.WriteLine("Menu");
-    Console.WriteLine("1. Agregar estudiante");
-    Console.WriteLine("2. Ver estudiantes");
+    Console.WriteLine("1. Agregar producto");
+    Console.WriteLine("2. Eliminar producto");
+    Console.WriteLine("3. Ver productos");
     Console.WriteLine("0. Salir");
     option = int.Parse(Console.ReadLine());
-    int id;
-    string name;
+    
 
     switch (option)
     {
         case 1:
-            Console.WriteLine("Ingrese el nuevo ID del estudiante a agregar: ");
-            id = int.Parse(Console.ReadLine());
-            if (students.ContainsKey(id))
+            Console.WriteLine("Ingrese el nuevo código del producto a agregar: ");
+            code = int.Parse(Console.ReadLine());
+            if (products.ContainsKey(code))
             {
-                Console.WriteLine("ID ya existe. Intente de nuevo: ");
+                Console.WriteLine("Código ya existe. Intente de nuevo: ");
                 break;
             } else
             {
-                Console.WriteLine("Ingrese el nombre del estudiante: ");
+                Console.WriteLine("Ingrese el nombre del producto: ");
                 name = Console.ReadLine();
-                students.Add(id, name);
-                Console.WriteLine("Estudiante guardado");
+                products.Add(code, name);
+                Console.WriteLine("Producto guardado");
                 Console.ReadKey();
             }
                 break;
         case 2:
-            if (students.Count == 0)
+            Console.WriteLine("Ingrese el código del producto a eliminar: ");
+            code = int.Parse(Console.ReadLine());
+            if (products.ContainsKey(code))
             {
-                Console.WriteLine("No hay estudiantes");
+                products.Remove(code);
+                Console.WriteLine("Producto eliminado");
+                Console.ReadKey(false);
             } else
             {
-                foreach (var item in students)
+                Console.WriteLine("Código no existe. Intente de nuevo.");
+                Console.ReadKey();
+            }
+                break;
+        case 3:
+            if (products.Count == 0)
+            {
+                Console.WriteLine("No hay productos");
+            } else
+            {
+                foreach (var item in products)
                 {
                     Console.WriteLine($"ID: {item.Key}, Nombre: {item.Value}");
                 }
