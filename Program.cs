@@ -1,76 +1,31 @@
-﻿// Cree un sistema de notas donde el usuario pueda ingresar estudiantes, modificar notas y mostrarlas.
+﻿// Cree un diccionario donde la clave sea el carné (int) y el valor sea una tupla con Nombre, Edad y Carrera. Permita agregar 3 estudiantes y luego muestre toda la información usando foreach.
 
-Dictionary<int, (string name, double grade)> grades = new Dictionary<int, (string name, double grade)>();
-int option;
+Dictionary<int, (string name, int age, string major)> students = new Dictionary<int, (string name, int age, string major)>();
 int id;
-double grade;
 string name;
+int age;
+string major;
 
-do
+for  (int i = 0; i < 3; i++)
 {
-    Console.WriteLine("Menu");
-    Console.WriteLine("1. Agregar estudiante");
-    Console.WriteLine("2. Agregar nota");
-    Console.WriteLine("3. Ver notas");
-    Console.WriteLine("0. Salir");
-    option = int.Parse(Console.ReadLine());
-    
-
-    switch (option)
+    Console.WriteLine($"Ingrese carné de estudiante {i+1}: ");
+    id = int.Parse( Console.ReadLine() );
+    if (students.ContainsKey(id))
     {
-        case 1:
-            Console.WriteLine("Ingrese el nuevo ID del estudiante a agregar: ");
-            id = int.Parse(Console.ReadLine());
-            if (grades.ContainsKey(id))
-            {
-                Console.WriteLine("ID ya existe. Intente de nuevo: ");
-                break;
-            } else
-            {
-                Console.WriteLine("Ingrese el nombre del estudiante: ");
-                name = Console.ReadLine();
-                Console.WriteLine($"Ingrese la nota de {name}");
-                grade = double.Parse(Console.ReadLine());
-                grades.Add(id, (name, grade));
-                Console.WriteLine("Estudiante y nota guardado");
-                Console.ReadKey();
-            }
-                break;
-        case 2:
-            Console.WriteLine("Ingrese estudiante ID para modificar su nota: ");
-            id = int.Parse (Console.ReadLine());
-            if (grades.ContainsKey(id))
-            {
-                Console.WriteLine("Ingrese la nueva nota: ");
-                double newGrade = double.Parse(Console.ReadLine());
-                var studentData = grades[id];
-                studentData.grade = newGrade;
-                grades[id] = studentData;
-                Console.WriteLine("Modificado");
-            } else
-            {
-                Console.WriteLine("ID no existe- Intente de nuevo.");
-            }
-                break;
-        case 3:
-            if (grades.Count == 0)
-            {
-                Console.WriteLine("No hay notas.");
-            } else
-            {
-                foreach (var item in grades)
-                {
-                    Console.WriteLine($"ID: {item.Key}, Nombre: {item.Value.name}, Nota: {item.Value.grade}");
-                }
-            }
-                break;
-        case 0:
-            break;
-        default:
-            Console.WriteLine("Opción inválida.");
-            Console.ReadKey(false);
-            break;
+        Console.WriteLine("Carné ya existe. Intente de nuevo...");
+        i--;
+    } else
+    {
+        Console.WriteLine("Ingrese nombre del estudiante: ");
+        name = Console.ReadLine();
+        Console.WriteLine("Ingrese edad del estudiante: ");
+        age = int.Parse( Console.ReadLine() );
+        Console.WriteLine("Ingrese carrera: ");
+        major = Console.ReadLine();
+        students.Add(id, (name, age, major));
     }
-
-
-} while (option != 0);
+}
+foreach (var item in students)
+{
+    Console.WriteLine($"Carné: {item.Key}, Nombre: {item.Value.}, Carrera: {item.Value.major}");
+}
