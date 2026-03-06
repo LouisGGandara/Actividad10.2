@@ -1,16 +1,17 @@
-﻿// Cree un sistema básico de inventario con menú que permita agregar, eliminar y mostrar productos.
+﻿// Cree un sistema de notas donde el usuario pueda ingresar estudiantes, modificar notas y mostrarlas.
 
-Dictionary<int, string> products = new Dictionary<int, string>();
+Dictionary<int, (string name, double grade)> grades = new Dictionary<int, (string name, double grade)>();
 int option;
-int code;
+int id;
+double grade;
 string name;
 
 do
 {
     Console.WriteLine("Menu");
-    Console.WriteLine("1. Agregar producto");
-    Console.WriteLine("2. Eliminar producto");
-    Console.WriteLine("3. Ver productos");
+    Console.WriteLine("1. Agregar estudiante");
+    Console.WriteLine("2. Agregar nota");
+    Console.WriteLine("3. Ver notas");
     Console.WriteLine("0. Salir");
     option = int.Parse(Console.ReadLine());
     
@@ -18,44 +19,48 @@ do
     switch (option)
     {
         case 1:
-            Console.WriteLine("Ingrese el nuevo código del producto a agregar: ");
-            code = int.Parse(Console.ReadLine());
-            if (products.ContainsKey(code))
+            Console.WriteLine("Ingrese el nuevo ID del estudiante a agregar: ");
+            id = int.Parse(Console.ReadLine());
+            if (grades.ContainsKey(id))
             {
-                Console.WriteLine("Código ya existe. Intente de nuevo: ");
+                Console.WriteLine("ID ya existe. Intente de nuevo: ");
                 break;
             } else
             {
-                Console.WriteLine("Ingrese el nombre del producto: ");
+                Console.WriteLine("Ingrese el nombre del estudiante: ");
                 name = Console.ReadLine();
-                products.Add(code, name);
-                Console.WriteLine("Producto guardado");
+                Console.WriteLine($"Ingrese la nota de {name}");
+                grade = double.Parse(Console.ReadLine());
+                grades.Add(id, (name, grade));
+                Console.WriteLine("Estudiante y nota guardado");
                 Console.ReadKey();
             }
                 break;
         case 2:
-            Console.WriteLine("Ingrese el código del producto a eliminar: ");
-            code = int.Parse(Console.ReadLine());
-            if (products.ContainsKey(code))
+            Console.WriteLine("Ingrese estudiante ID para modificar su nota: ");
+            id = int.Parse (Console.ReadLine());
+            if (grades.ContainsKey(id))
             {
-                products.Remove(code);
-                Console.WriteLine("Producto eliminado");
-                Console.ReadKey(false);
+                Console.WriteLine("Ingrese la nueva nota: ");
+                double newGrade = double.Parse(Console.ReadLine());
+                var studentData = grades[id];
+                studentData.grade = newGrade;
+                grades[id] = studentData;
+                Console.WriteLine("Modificado");
             } else
             {
-                Console.WriteLine("Código no existe. Intente de nuevo.");
-                Console.ReadKey();
+                Console.WriteLine("ID no existe- Intente de nuevo.");
             }
                 break;
         case 3:
-            if (products.Count == 0)
+            if (grades.Count == 0)
             {
-                Console.WriteLine("No hay productos");
+                Console.WriteLine("No hay notas.");
             } else
             {
-                foreach (var item in products)
+                foreach (var item in grades)
                 {
-                    Console.WriteLine($"ID: {item.Key}, Nombre: {item.Value}");
+                    Console.WriteLine($"ID: {item.Key}, Nombre: {item.Value.name}, Nota: {item.Value.grade}");
                 }
             }
                 break;
