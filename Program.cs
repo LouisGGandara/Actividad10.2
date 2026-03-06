@@ -1,71 +1,27 @@
-﻿// Cree un sistema básico de inventario con menú que permita agregar, eliminar y mostrar productos.
+﻿// Desarrolle un programa que permita registrar usuarios y validar si ya existen antes de agregarlos.
 
-Dictionary<int, string> products = new Dictionary<int, string>();
-int option;
-int code;
-string name;
-
+Dictionary<string, string> users = new Dictionary<string, string>();
+string username;
+string password;
+string option;
 do
 {
-    Console.WriteLine("Menu");
-    Console.WriteLine("1. Agregar producto");
-    Console.WriteLine("2. Eliminar producto");
-    Console.WriteLine("3. Ver productos");
-    Console.WriteLine("0. Salir");
-    option = int.Parse(Console.ReadLine());
-    
-
-    switch (option)
+    Console.WriteLine("Ingrese usuario a crear: ");
+    username = Console.ReadLine();
+    if (users.ContainsKey(username))
     {
-        case 1:
-            Console.WriteLine("Ingrese el nuevo código del producto a agregar: ");
-            code = int.Parse(Console.ReadLine());
-            if (products.ContainsKey(code))
-            {
-                Console.WriteLine("Código ya existe. Intente de nuevo: ");
-                break;
-            } else
-            {
-                Console.WriteLine("Ingrese el nombre del producto: ");
-                name = Console.ReadLine();
-                products.Add(code, name);
-                Console.WriteLine("Producto guardado");
-                Console.ReadKey();
-            }
-                break;
-        case 2:
-            Console.WriteLine("Ingrese el código del producto a eliminar: ");
-            code = int.Parse(Console.ReadLine());
-            if (products.ContainsKey(code))
-            {
-                products.Remove(code);
-                Console.WriteLine("Producto eliminado");
-                Console.ReadKey(false);
-            } else
-            {
-                Console.WriteLine("Código no existe. Intente de nuevo.");
-                Console.ReadKey();
-            }
-                break;
-        case 3:
-            if (products.Count == 0)
-            {
-                Console.WriteLine("No hay productos");
-            } else
-            {
-                foreach (var item in products)
-                {
-                    Console.WriteLine($"ID: {item.Key}, Nombre: {item.Value}");
-                }
-            }
-                break;
-        case 0:
-            break;
-        default:
-            Console.WriteLine("Opción inválida.");
-            Console.ReadKey(false);
-            break;
+        Console.WriteLine("Usuario ya existe. Intente de nuevo...");
+        Console.ReadKey();
+    } else
+    {
+        Console.WriteLine("Ingrese contraseña: ");
+        password = Console.ReadLine();
+        Console.ReadKey();
+        users.Add(username, password);
+        Console.WriteLine("Guardado");
     }
-
-
-} while (option != 0);
+    Console.WriteLine("Si gusta salir, ingrese 0");
+    Console.WriteLine("Si no, ingrese cualquier otro valor");
+    option = Console.ReadLine();    
+} while (option != "0");
+            
